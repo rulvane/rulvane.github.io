@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RulVane — Curated Outfits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f3ec;--bg-2:#efe8db;--card:#ffffff;--ink:#1f1a14;--muted:#8b7e6f;
+  --gold:#b8935a;--gold-2:#d4b483;--gold-soft:#f0e6d4;--line:#e8dfd0;
+  --shopee:#ee4d2d;--tiktok:#111;
+  --peach:#ff9d7a;--peach-2:#ff7a5c;--peach-soft:#ffe0d4;
+  --ai-1:#a855f7;--ai-2:#ec4899;
+  --radius:18px;--shadow:0 2px 8px rgba(31,26,20,.06),0 1px 2px rgba(31,26,20,.04);
+  --shadow-lg:0 20px 40px -12px rgba(31,26,20,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:60px}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 15% 0%,rgba(184,147,90,.10),transparent 45%),radial-gradient(circle at 85% 100%,rgba(184,147,90,.07),transparent 45%);pointer-events:none;z-index:0}
+.container{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* HEADER */
+header{padding:52px 20px 20px;text-align:center}
+.brand-mark{display:inline-flex;align-items:center;gap:12px;margin-bottom:12px}
+.logo-circle{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);display:grid;place-items:center;color:#fff;font-family:'Playfair Display',serif;font-size:26px;font-weight:700;box-shadow:0 10px 24px -8px rgba(184,147,90,.6)}
+.brand-text{text-align:left}
+.brand-text h1{font-family:'Playfair Display',serif;font-size:28px;line-height:1;letter-spacing:-.5px}
+.brand-text p{font-size:11px;color:var(--muted);letter-spacing:2.5px;text-transform:uppercase;margin-top:4px}
+.tagline{max-width:460px;margin:14px auto 0;font-size:14px;color:var(--muted);line-height:1.65}
+
+/* SOCIAL */
+.social-section{margin:26px auto 4px;text-align:center}
+.social-label{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:12px;display:inline-flex;align-items:center;gap:10px}
+.social-label::before,.social-label::after{content:'';width:24px;height:1px;background:var(--line)}
+.social-bar{display:flex;justify-content:center;align-items:center;gap:12px}
+.social-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1.5px solid var(--line);color:var(--muted);text-decoration:none;transition:all .28s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow)}
+.social-btn svg{width:19px;height:19px;transition:transform .3s}
+.social-btn:hover{transform:translateY(-3px) scale(1.06);color:#fff;border-color:transparent}
+.social-btn:hover svg{transform:scale(1.1)}
+.social-btn.wa:hover{background:linear-gradient(135deg,#25D366 0%,#128C7E 100%);box-shadow:0 10px 22px -8px rgba(37,211,102,.7)}
+.social-btn.tiktok:hover{background:linear-gradient(135deg,#25F4EE 0%,#FE2C55 100%);box-shadow:0 10px 22px -8px rgba(254,44,85,.6)}
+.social-btn.ig:hover{background:linear-gradient(135deg,#F58529 0%,#DD2A7B 50%,#8134AF 100%);box-shadow:0 10px 22px -8px rgba(221,42,123,.6)}
+
+/* SEARCH */
+.search-wrap{position:relative;max-width:440px;margin:20px auto 4px}
+.search-wrap input{width:100%;padding:14px 78px 14px 46px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-family:inherit;font-size:14px;color:var(--ink);transition:.2s;box-shadow:var(--shadow)}
+.search-wrap input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(184,147,90,.12)}
+.search-wrap .icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.6}
+.search-wrap .hint{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--gold);background:var(--gold-soft);padding:4px 10px;border-radius:999px;letter-spacing:.6px;font-weight:600}
+
+/* FILTERS */
+.filters{display:flex;gap:8px;padding:20px 4px 26px;scrollbar-width:none;justify-content:center;flex-wrap:wrap}
+.filters::-webkit-scrollbar{display:none}
+.filter{padding:9px 18px;border-radius:999px;font-size:13px;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;transition:.25s;white-space:nowrap;font-family:inherit;display:inline-flex;align-items:center;gap:5px}
+.filter:hover{border-color:var(--gold-2);color:var(--ink);transform:translateY(-1px)}
+.filter.active{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 6px 16px -6px rgba(31,26,20,.4)}
+.filter.ai-filter.active{background:linear-gradient(135deg,var(--ai-1) 0%,var(--ai-2) 100%);border-color:transparent;box-shadow:0 6px 16px -6px rgba(168,85,247,.5)}
+.filter.ai-filter:hover{border-color:var(--ai-1);color:var(--ai-1)}
+.filter.ai-filter.active:hover{color:#fff}
+
+/* GRID */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;box-shadow:var(--shadow);position:relative;animation:fadeUp .55s backwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+
+.card-img-wrap{position:relative;overflow:hidden;background:var(--bg-2);aspect-ratio:4/5}
+.card-img-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .card-img-wrap img{transform:scale(1.06)}
+.img-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--bg-2) 0%,#e8dfd0 100%);color:var(--muted);z-index:0;padding:10px;text-align:center}
+.img-fallback .icon{font-size:42px;opacity:.35}
+.img-fallback .text{font-size:11px;font-weight:500;opacity:.7;letter-spacing:.3px}
+
+.card-num{position:absolute;top:12px;left:12px;z-index:2;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.card-items-badge{position:absolute;top:12px;right:12px;z-index:2;background:rgba(31,26,20,.9);color:#fff;backdrop-filter:blur(10px);padding:5px 11px;border-radius:999px;font-size:11px;font-weight:500}
+.card-ai-badge{position:absolute;bottom:12px;left:12px;z-index:2;background:linear-gradient(135deg,var(--ai-1) 0%,var(--ai-2) 100%);color:#fff;padding:5px 10px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.6px;display:inline-flex;align-items:center;gap:4px;box-shadow:0 4px 14px -4px rgba(168,85,247,.55)}
+.card-info{padding:13px 14px 16px}
+.card-info .cat{font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:1.3px;font-weight:700}
+.card-info h3{font-family:'Playfair Display',serif;font-size:15px;margin-top:5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* EMPTY */
+.empty{text-align:center;padding:60px 20px;color:var(--muted);grid-column:1/-1;font-size:14px;line-height:1.7}
+.empty .em-icon{font-size:38px;margin-bottom:12px;color:var(--gold);opacity:.6}
+.empty strong{color:var(--ink);font-family:'Playfair Display',serif;font-size:16px}
+
+/* WELCOME POPUP */
+.welcome-backdrop{position:fixed;inset:0;background:rgba(20,16,12,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .35s}
+.welcome-backdrop.show{display:flex;opacity:1}
+.welcome-card{background:linear-gradient(180deg,#fffbf5 0%,#ffffff 100%);border-radius:28px;max-width:390px;width:100%;padding:36px 26px 22px;text-align:center;position:relative;overflow:hidden;box-shadow:0 30px 60px -20px rgba(20,16,12,.35);transform:scale(.9) translateY(14px);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.welcome-backdrop.show .welcome-card{transform:scale(1) translateY(0)}
+.welcome-card::before{content:'';position:absolute;top:-60px;right:-60px;width:180px;height:180px;background:radial-gradient(circle,rgba(255,157,122,.18) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+.welcome-emoji-wrap{width:84px;height:84px;margin:0 auto 20px;border-radius:50%;background:linear-gradient(135deg,#ffe8dd 0%,#ffd1c4 100%);display:grid;place-items:center;font-size:46px;box-shadow:0 12px 28px -10px rgba(255,157,122,.5),0 0 0 6px rgba(255,224,212,.4);animation:gentleBounce 2.4s ease-in-out infinite;position:relative;z-index:1}
+@keyframes gentleBounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+.welcome-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--ink);margin-bottom:10px;letter-spacing:-.3px;position:relative;z-index:1}
+.welcome-sub{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:22px;position:relative;z-index:1}
+.welcome-sub strong{color:var(--ink);font-weight:600}
+.welcome-search{display:flex;gap:8px;margin-bottom:6px;position:relative;z-index:1}
+.welcome-search input{flex:1;min-width:0;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:#fdfbf7;font-family:inherit;font-size:16px;text-align:center;font-weight:700;color:var(--ink);transition:.2s;letter-spacing:1px}
+.welcome-search input::placeholder{font-weight:500;letter-spacing:0;color:var(--muted);opacity:.7}
+.welcome-search input:focus{outline:none;border-color:var(--peach);background:#fff;box-shadow:0 0 0 4px rgba(255,157,122,.15)}
+.welcome-btn-primary{flex-shrink:0;padding:14px 20px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--peach) 0%,var(--peach-2) 100%);color:#fff;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:.2s;box-shadow:0 8px 20px -8px rgba(255,122,92,.55)}
+.welcome-btn-primary:hover{transform:translateY(-1px)}
+.welcome-error{font-size:12px;color:#e05a5a;margin-top:8px;opacity:0;transition:opacity .25s;min-height:16px;font-weight:500;position:relative;z-index:1}
+.welcome-error.show{opacity:1}
+.welcome-btn-dismiss{width:100%;padding:15px 18px;margin-top:14px;background:#ffffff;border:2px solid var(--line);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;border-radius:14px;transition:.22s;display:flex;align-items:center;justify-content:center;gap:8px;position:relative;z-index:1;box-shadow:0 2px 6px rgba(31,26,20,.04)}
+.welcome-btn-dismiss::before{content:'👀';font-size:16px;line-height:1}
+.welcome-btn-dismiss::after{content:'→';font-size:14px;margin-left:auto;color:var(--muted);transition:.22s}
+.welcome-btn-dismiss:hover{border-color:var(--peach);background:var(--peach-soft);transform:translateY(-1px);box-shadow:0 8px 20px -8px rgba(255,122,92,.35)}
+.welcome-btn-dismiss:hover::after{color:var(--peach-2);transform:translateX(3px)}
+@keyframes shakeX{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.shake{animation:shakeX .42s}
+
+/* iOS TOAST */
+.ios-toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-180%);width:calc(100% - 24px);max-width:400px;background:rgba(255,255,255,.82);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border-radius:22px;padding:12px 14px;display:flex;align-items:center;gap:12px;z-index:200;box-shadow:0 12px 44px rgba(20,16,12,.22),0 2px 8px rgba(20,16,12,.08),0 0 0 1px rgba(255,255,255,.5) inset;visibility:hidden;opacity:0;pointer-events:none;will-change:transform;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .3s ease,visibility 0s linear .55s}
+.ios-toast.show{transform:translate(-50%,0);visibility:visible;opacity:1;pointer-events:auto;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .3s ease,visibility 0s linear 0s}
+.ios-toast-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#fff;flex-shrink:0;box-shadow:0 4px 12px -4px rgba(184,147,90,.6)}
+.ios-toast-content{flex:1;min-width:0}
+.ios-toast-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px;gap:8px}
+.ios-toast-title{font-size:13px;font-weight:600;color:var(--ink)}
+.ios-toast-time{font-size:11px;color:var(--muted);flex-shrink:0}
+.ios-toast-message{font-size:13px;color:var(--ink);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(20,16,12,.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;opacity:0;transition:opacity .25s}
+.modal.show{display:flex;opacity:1}
+.modal-card{background:var(--card);border-radius:24px;max-width:480px;width:100%;max-height:92vh;overflow-y:auto;position:relative;transform:scale(.96) translateY(8px);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 60px -20px rgba(20,16,12,.4)}
+.modal.show .modal-card{transform:scale(1) translateY(0)}
+
+/* HERO — key fix: max-height so items always visible */
+.modal-hero{position:relative;overflow:hidden;border-radius:24px 24px 0 0;aspect-ratio:4/5;max-height:50vh;background:linear-gradient(135deg,var(--bg-2),#e8dfd0)}
+.modal-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1}
+.modal-hero-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:52px;color:var(--muted);opacity:.35;z-index:0}
+.modal-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(20,16,12,.78) 0%,rgba(20,16,12,.15) 40%,transparent 65%);z-index:2;pointer-events:none}
+.modal-hero-text{position:absolute;bottom:18px;left:20px;right:20px;color:#fff;z-index:3}
+.modal-hero-text .badge{display:inline-flex;align-items:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);padding:5px 12px;border-radius:999px;margin-bottom:10px;color:#fff;border:1px solid rgba(255,255,255,.3);gap:6px}
+.modal-hero-text .badge .ai-tag{display:inline-flex;align-items:center;background:linear-gradient(135deg,var(--ai-1),var(--ai-2));color:#fff;padding:2px 8px;border-radius:999px;font-size:9px;font-weight:700;letter-spacing:.5px}
+.modal-hero-text h2{font-family:'Playfair Display',serif;font-size:22px;line-height:1.2;font-weight:700}
+.close{position:absolute;top:14px;right:14px;z-index:5;width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.95);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.18);transition:.25s}
+.close:hover{transform:rotate(90deg);background:#fff}
+
+.modal-body{padding:18px 20px 22px}
+.market-toggle{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg-2);padding:4px;border-radius:14px;margin-bottom:18px}
+.market-toggle button{padding:11px;border-radius:11px;border:none;background:transparent;font-family:inherit;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:.25s;display:flex;align-items:center;justify-content:center;gap:6px}
+.market-toggle button:hover{color:var(--ink)}
+.market-toggle button.active{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.market-toggle button.active[data-market="shopee"]{color:var(--shopee)}
+.market-toggle button.active[data-market="tiktok"]{color:var(--tiktok)}
+.items-label{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.items-label::after{content:'';flex:1;height:1px;background:var(--line)}
+.items-list{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bg);border-radius:14px;border:1px solid transparent;transition:.25s}
+.item:hover{border-color:var(--gold-2);background:#fbf8f1;transform:translateX(2px)}
+.item-info{flex:1;min-width:0}
+.item-info h4{font-size:14px;font-weight:600;margin-bottom:3px;line-height:1.3}
+.item-info .price{font-size:12px;color:var(--gold);font-weight:600;display:inline-flex;align-items:baseline;gap:2px}
+.item-info .price .approx{font-size:11px;font-weight:800;color:var(--gold-2);margin-right:2px;cursor:help}
+.item-btn{flex-shrink:0;padding:9px 15px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none;color:#fff;transition:.25s;display:flex;align-items:center;gap:5px;white-space:nowrap;border:none;font-family:inherit;cursor:pointer}
+.item-btn.shopee{background:var(--shopee)}
+.item-btn.tiktok{background:var(--tiktok)}
+.item-btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.item-btn.is-empty{opacity:.55;position:relative}
+.item-btn.is-empty::after{content:'⚠';position:absolute;top:-5px;right:-5px;width:16px;height:16px;background:#fbbf24;color:#78350f;border-radius:50%;font-size:10px;font-weight:900;display:grid;place-items:center;border:2px solid #fff}
+.item-btn.is-empty:hover{opacity:.85}
+.items-empty-msg{text-align:center;padding:20px;color:var(--muted);font-size:13px;line-height:1.6}
+.modal-note{margin-top:16px;padding:12px;background:var(--gold-soft);border-radius:12px;font-size:11.5px;color:#7a5f2f;line-height:1.55;text-align:center;font-weight:500}
+.modal-note strong{font-weight:700;color:#5f4a25}
+
+/* ALERT */
+.alert-backdrop{position:fixed;inset:0;background:rgba(20,16,12,.5);backdrop-filter:blur(6px);z-index:300;display:none;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .25s}
+.alert-backdrop.show{display:flex;opacity:1}
+.alert-card{background:linear-gradient(180deg,#fffbf5 0%,#ffffff 100%);border-radius:22px;max-width:340px;width:100%;padding:26px 22px 20px;text-align:center;box-shadow:0 30px 60px -20px rgba(20,16,12,.35);transform:scale(.9);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.alert-backdrop.show .alert-card{transform:scale(1)}
+.alert-emoji{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(135deg,#ffe8dd,#ffd1c4);display:grid;place-items:center;font-size:34px;box-shadow:0 8px 20px -6px rgba(255,157,122,.5);animation:gentleBounce 2.4s ease-in-out infinite}
+.alert-text{font-size:14px;color:var(--ink);line-height:1.6;margin-bottom:18px}
+.alert-text strong{color:var(--peach-2)}
+.alert-btn{width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--peach),var(--peach-2));color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:.2s;box-shadow:0 8px 20px -8px rgba(255,122,92,.55)}
+.alert-btn:hover{transform:translateY(-1px)}
+
+footer{text-align:center;padding:44px 20px 20px;font-size:12px;color:var(--muted)}
+footer .dot{color:var(--gold);margin:0 8px}
+
+
+/* ===== DANGER GLASS ALERT ===== */
+body{overflow:hidden}
+.danger-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,16,12,.45);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+.danger-overlay::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(255,180,0,.28),transparent 65%);animation:dangerPulse 2s ease-in-out infinite;pointer-events:none}
+@keyframes dangerPulse{0%,100%{opacity:.45}50%{opacity:1}}
+.danger-card{position:relative;width:100%;max-width:420px;text-align:center;padding:34px 26px 28px;border-radius:28px;color:var(--ink);background:rgba(255,251,245,.72);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.75);box-shadow:0 30px 60px -20px rgba(20,16,12,.45),inset 0 1px 0 rgba(255,255,255,.9);animation:dangerIn .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes dangerIn{from{opacity:0;transform:scale(.88) translateY(18px)}to{opacity:1;transform:none}}
+.danger-stripes{height:12px;border-radius:999px;background:repeating-linear-gradient(45deg,#f5b301 0 16px,#1f1a14 16px 32px);box-shadow:0 4px 12px rgba(31,26,20,.18)}
+.danger-icon{width:86px;height:86px;margin:26px auto 18px;border-radius:50%;display:grid;place-items:center;font-size:46px;background:linear-gradient(135deg,#fff3c4,#ffd66b);border:1px solid rgba(255,255,255,.8);box-shadow:0 14px 30px -10px rgba(245,179,1,.75),0 0 0 7px rgba(255,214,107,.28);animation:dangerShake 2.6s ease-in-out infinite}
+@keyframes dangerShake{0%,88%,100%{transform:rotate(0)}90%{transform:rotate(-7deg)}93%{transform:rotate(7deg)}96%{transform:rotate(-4deg)}}
+.danger-card h2{font-family:'Playfair Display',serif;font-size:32px;line-height:1.1;margin-bottom:12px}
+.danger-card p{font-size:15px;line-height:1.7;color:#6f6252}
+.danger-card p strong{color:var(--ink)}
+.danger-badge{display:inline-flex;margin-top:22px;padding:9px 16px;border-radius:999px;background:rgba(238,77,45,.12);border:1px solid rgba(238,77,45,.35);color:#c93a1e;font-size:11px;font-weight:800;letter-spacing:1.6px}
+.danger-stripes.bottom{margin-top:26px}
+
+
+</style>
+</head>
+<body>
+
+<div class="danger-overlay">
+  <div class="danger-card">
+    <div class="danger-stripes"></div>
+    <div class="danger-icon">⚠️</div>
+    <h2>Maaf!</h2>
+    <p>Website dalam pengembangan!<br>
+    Akan selesai dalam <strong>2 bulan lagi</strong><br>
+    atau di antara bulan <strong>Februari</strong>.</p>
+    <div class="danger-badge">🚧 UNDER DEVELOPMENT</div>
+    <div class="danger-stripes bottom"></div>
+  </div>
+</div>
+
+<header>
+  <div class="brand-mark">
+    <div class="logo-circle">R</div>
+    <div class="brand-text">
+      <h1>RulVane</h1>
+      <p>Curated Outfits</p>
+    </div>
+  </div>
+  <p class="tagline">Setiap postingan adalah satu setelan lengkap. Klik foto untuk lihat semua item &amp; link belanja.</p>
+</header>
+
+<div class="container">
+  <div class="social-section">
+    <div class="social-label">Hubungi &amp; Ikuti</div>
+    <div class="social-bar">
+      <a class="social-btn wa" href="https://wa.me/6285225983150" target="_blank" rel="noopener" title="WhatsApp RulVane" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </a>
+      <a class="social-btn tiktok" href="https://www.tiktok.com/@rulvane" target="_blank" rel="noopener" title="TikTok @rulvane" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005.8 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1.84-.1z"/></svg>
+      </a>
+      <a class="social-btn ig" href="https://www.instagram.com/rulvane" target="_blank" rel="noopener" title="Instagram @rulvane" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <span class="icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Cari nomor postingan…" inputmode="numeric">
+    <span class="hint">#NO</span>
+  </div>
+
+  <nav class="filters" id="filters">
+    <button class="filter active" data-cat="all">Semua</button>
+    <button class="filter" data-cat="streetwear">Streetwear</button>
+    <button class="filter" data-cat="clean">Clean Outfit</button>
+    <button class="filter" data-cat="skena">Skena &amp; Kalcer</button>
+    <button class="filter" data-cat="casual">Casual</button>
+    <button class="filter" data-cat="lebaran">Lebaran</button>
+    <button class="filter ai-filter" data-cat="ai">✨ AI</button>
+  </nav>
+
+  <main class="grid" id="grid">
+    <div class="empty"><div class="em-icon">⏳</div>Memuat postingan…</div>
+  </main>
+</div>
+
+<!-- WELCOME -->
+<div class="welcome-backdrop" id="welcomeBackdrop">
+  <div class="welcome-card">
+    <div class="welcome-emoji-wrap">🥰</div>
+    <h2 class="welcome-title">Hai Kak!</h2>
+    <p class="welcome-sub">Mau checkout ya?<br>Mimins bantu nih, mau nyari <strong>nomor berapa</strong>?</p>
+    <div class="welcome-search">
+      <input type="text" id="welcomeInput" placeholder="cth: 1" inputmode="numeric" maxlength="3">
+      <button class="welcome-btn-primary" id="welcomeSearchBtn">Cari 🔍</button>
+    </div>
+    <p class="welcome-error" id="welcomeError"></p>
+    <button class="welcome-btn-dismiss" id="welcomeDismissBtn">Mau liat dulu kak 😀</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="ios-toast" id="iosToast">
+  <div class="ios-toast-icon">R</div>
+  <div class="ios-toast-content">
+    <div class="ios-toast-header">
+      <span class="ios-toast-title">RulVane</span>
+      <span class="ios-toast-time">sekarang</span>
+    </div>
+    <p class="ios-toast-message">Oke kak, lihat-lihat dulu produk aku ya 🥰</p>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <button class="close" id="closeBtn" aria-label="Tutup">&times;</button>
+    <div class="modal-hero">
+      <div class="modal-hero-fallback">📷</div>
+      <img id="modalImg" alt="">
+      <div class="modal-hero-text">
+        <span class="badge" id="modalCat"></span>
+        <h2 id="modalTitle"></h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="market-toggle" id="marketToggle">
+        <button data-market="shopee" class="active">🛒 Shopee</button>
+        <button data-market="tiktok">🎵 TikTok Shop</button>
+      </div>
+      <div class="items-label"><span id="itemCount">Item Setelan</span></div>
+      <div class="items-list" id="itemsList"></div>
+      <p class="modal-note">
+        <strong>±</strong> Harga kurang lebih &amp; dapat berubah sewaktu-waktu<br>
+        ✦ Link afiliasi — pembelian kamu mendukung kreator tanpa biaya tambahan
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ALERT -->
+<div class="alert-backdrop" id="alertBackdrop">
+  <div class="alert-card">
+    <div class="alert-emoji">😉</div>
+    <p class="alert-text">Maaf kak, <strong>link belum tersedia</strong>.<br>Coba pakai link dari platform sebelah ya!</p>
+    <button class="alert-btn" id="alertClose">Oke, ngerti</button>
+  </div>
+</div>
+
+<footer>© RulVane <span class="dot">·</span> Affiliate Page</footer>
+
+<script>
+/* =========================================================
+   UTIL
+   ========================================================= */
+function escHtml(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => (
+    {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]
+  ));
+}
+function safeInt(v, fallback){
+  const n = parseInt(v, 10);
+  return isNaN(n) ? fallback : n;
+}
+
+/* =========================================================
+   DATA — fetch posts.json
+   ========================================================= */
+let posts = [];
+let loaded = false;
+
+async function loadPosts() {
+  try {
+    const res = await fetch('./posts.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (!Array.isArray(data)) throw new Error('Format posts.json harus array');
+
+    posts = data.map(raw => ({
+      no:    safeInt(raw.no, 0),
+      title: raw.title || '(Tanpa judul)',
+      cat:   raw.cat || 'casual',
+      img:   raw.img || '',
+      ai:    raw.ai === true,
+      items: Array.isArray(raw.items) ? raw.items.map(it => ({
+        name:   it.name   || 'Item',
+        price:  it.price  || '',
+        shopee: it.shopee || '',
+        tiktok: it.tiktok || ''
+      })) : []
+    })).filter(p => p.no > 0);
+
+    posts.sort((a,b) => a.no - b.no);
+
+    // Log struktur untuk debugging
+    console.log('[RulVane] Loaded ' + posts.length + ' posts:');
+    posts.forEach(p => console.log(
+      '  #' + p.no + ' "' + p.title + '" | items: ' + p.items.length + ' | img: ' + (p.img || '(kosong)')
+    ));
+
+    loaded = true;
+    render(true);
+  } catch (e) {
+    console.error('[RulVane] Gagal load posts.json:', e);
+    loaded = true;
+    posts = [];
+    showLoadError(e.message);
+  }
+}
+
+function showLoadError(msg) {
+  document.getElementById('grid').innerHTML = `<div class="empty" style="color:#dc2626">
+    <div class="em-icon" style="color:#dc2626">⚠️</div>
+    <strong style="color:#dc2626">Gagal memuat data postingan</strong><br>
+    <span style="font-size:12px;margin-top:10px;display:block;line-height:1.7">
+      ${escHtml(msg)}<br>
+      <small style="opacity:.8">
+        Pastikan <code>posts.json</code> ada di folder yang sama dengan <code>index.html</code>.<br>
+        Buka <a href="upload.php" style="color:#dc2626;font-weight:600">upload.php</a> untuk membuat postingan pertama.
+      </small>
+    </span>
+  </div>`;
+}
+
+/* =========================================================
+   CONFIG
+   ========================================================= */
+const WELCOME_MODE = 'session';
+
+/* =========================================================
+   AUDIO
+   ========================================================= */
+let audioCtx = null;
+function initAudio(){
+  if(!audioCtx){
+    try{
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if(Ctx) audioCtx = new Ctx();
+    }catch(e){}
+  }
+  if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
+}
+document.addEventListener('pointerdown', initAudio, {passive:true});
+document.addEventListener('keydown', initAudio, {passive:true});
+
+function playBell(freq, start, duration, volume){
+  if(!audioCtx) return;
+  const osc=audioCtx.createOscillator(), harm=audioCtx.createOscillator();
+  const gain=audioCtx.createGain(), harmGain=audioCtx.createGain();
+  osc.type='sine'; osc.frequency.value=freq;
+  harm.type='sine'; harm.frequency.value=freq*2.01;
+  harmGain.gain.value=0.12;
+  gain.gain.setValueAtTime(0.0001,start);
+  gain.gain.linearRampToValueAtTime(volume,start+0.008);
+  gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
+  harm.connect(harmGain); harmGain.connect(gain);
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.start(start); harm.start(start);
+  osc.stop(start+duration+0.05); harm.stop(start+duration+0.05);
+}
+function playIphoneSound(){
+  initAudio();
+  if(!audioCtx) return;
+  const now = audioCtx.currentTime + 0.02;
+  playBell(1318.51, now,        0.32, 0.28);
+  playBell(1760.00, now + 0.11, 0.42, 0.24);
+}
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let activeCat='all', searchQuery='', activeMarket='shopee', currentPost=null;
+const catLabels={streetwear:'Streetwear',clean:'Clean Outfit',skena:'Skena & Kalcer',casual:'Casual',lebaran:'Lebaran'};
+const labelCat=c=>catLabels[c]||c||'Casual';
+
+/* =========================================================
+   GRID
+   ========================================================= */
+const grid=document.getElementById('grid');
+
+function filterPosts(){
+  const q=searchQuery.trim();
+  return posts.filter(p=>{
+    let catOk;
+    if(activeCat==='all') catOk = true;
+    else if(activeCat==='ai') catOk = p.ai === true;
+    else catOk = p.cat === activeCat;
+    if(!q) return catOk;
+    const numStr=String(p.no), numPad=numStr.padStart(2,'0');
+    const searchOk = numStr===q || numPad===q || (p.title||'').toLowerCase().includes(q.toLowerCase());
+    return catOk && searchOk;
+  });
+}
+
+function render(animate=true){
+  if(!loaded) return;
+  const list=filterPosts();
+
+  if(!list.length){
+    if(posts.length === 0){
+      grid.innerHTML = `<div class="empty">
+        <div class="em-icon">✨</div>
+        <strong>Belum ada postingan</strong><br>
+        <span style="font-size:12px;margin-top:8px;display:block">Kreator belum mengupload setelan.<br>Cek lagi nanti ya kak 🥰</span>
+      </div>`;
+    } else {
+      grid.innerHTML=`<div class="empty"><div class="em-icon">✦</div>Tidak ada postingan yang cocok.<br>Coba nomor atau kategori lain.</div>`;
+    }
+    return;
+  }
+
+  grid.innerHTML=list.map((p,i)=>{
+    const imgSrc = p.img ? escHtml(p.img) : '';
+    return `
+      <div class="card" data-no="${p.no}" style="${animate?`animation-delay:${i*45}ms`:'animation:none'}">
+        <div class="card-img-wrap">
+          <div class="img-fallback"><span class="icon">📷</span><span class="text">Gambar tidak tersedia</span></div>
+          ${imgSrc ? `<img src="${imgSrc}" alt="${escHtml(p.title)}" loading="lazy" onerror="this.removeAttribute('src')">` : ''}
+          <span class="card-num">#${String(p.no).padStart(2,'0')}</span>
+          ${p.items.length ? `<span class="card-items-badge">${p.items.length} item</span>` : ''}
+          ${p.ai ? `<span class="card-ai-badge">✨ AI</span>` : ''}
+        </div>
+        <div class="card-info">
+          <span class="cat">${escHtml(labelCat(p.cat))}</span>
+          <h3>${escHtml(p.title)}</h3>
+        </div>
+      </div>`;
+  }).join('');
+
+  grid.querySelectorAll('.card').forEach(c=>
+    c.addEventListener('click',()=>openModal(+c.dataset.no))
+  );
+}
+
+document.getElementById('filters').addEventListener('click',e=>{
+  const btn=e.target.closest('.filter'); if(!btn) return;
+  document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); activeCat=btn.dataset.cat; render(true);
+});
+document.getElementById('searchInput').addEventListener('input',e=>{
+  searchQuery=e.target.value; render(false);
+});
+
+/* =========================================================
+   MODAL — key fix di sini
+   ========================================================= */
+const modal       = document.getElementById('modal');
+const itemsList   = document.getElementById('itemsList');
+const itemCount   = document.getElementById('itemCount');
+const modalImg    = document.getElementById('modalImg');
+
+// Attach error listener SEKALI di init
+modalImg.addEventListener('error', function(){
+  this.style.display = 'none';
+});
+console.log('[RulVane] Modal elements ready:', {
+  modal: !!modal, itemsList: !!itemsList, modalImg: !!modalImg, itemCount: !!itemCount
+});
+
+function openModal(no){
+  console.log('[RulVane] openModal called with no =', no, '(type:', typeof no, ')');
+
+  try {
+    const p = posts.find(x => x.no === no);
+    if(!p){
+      console.error('[RulVane] Post #' + no + ' tidak ditemukan di posts array. Available:',
+        posts.map(x => x.no));
+      alert('Postingan #' + no + ' tidak ditemukan');
+      return;
+    }
+    console.log('[RulVane] Found post:', p);
+    currentPost = p;
+
+    // --- IMAGE: reset display, set src ---
+    modalImg.style.display = 'block';
+    if(p.img){
+      modalImg.src = p.img;
+      modalImg.alt = p.title || '';
+    } else {
+      modalImg.removeAttribute('src');
+      modalImg.style.display = 'none';
+    }
+
+    // --- CATEGORY BADGE ---
+    const catText = labelCat(p.cat);
+    const noText  = '#' + String(p.no).padStart(2, '0');
+    const aiBadge = p.ai ? ' <span class="ai-tag">✨ AI</span>' : '';
+    document.getElementById('modalCat').innerHTML =
+      escHtml(catText) + ' · ' + noText + aiBadge;
+
+    // --- TITLE ---
+    document.getElementById('modalTitle').textContent = p.title || '(Tanpa judul)';
+
+    // --- ITEM COUNT ---
+    const count = Array.isArray(p.items) ? p.items.length : 0;
+    itemCount.textContent = count + ' Item di Setelan Ini';
+    console.log('[RulVane] Item count:', count);
+
+    // --- RESET MARKET TOGGLE ---
+    activeMarket = 'shopee';
+    document.querySelectorAll('.market-toggle button').forEach(b =>
+      b.classList.toggle('active', b.dataset.market === 'shopee')
+    );
+
+    // --- RENDER ITEMS ---
+    renderItems();
+
+    // --- SHOW MODAL ---
+    modal.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    console.log('[RulVane] Modal opened successfully');
+
+  } catch(err){
+    console.error('[RulVane] ERROR opening modal:', err);
+    console.error(err.stack);
+    alert('Error: ' + err.message);
+  }
+}
+
+function renderItems(){
+  if(!currentPost){
+    console.warn('[RulVane] renderItems called without currentPost');
+    return;
+  }
+
+  const items = Array.isArray(currentPost.items) ? currentPost.items : [];
+  console.log('[RulVane] Rendering', items.length, 'items');
+
+  if(!items.length){
+    itemsList.innerHTML = `<div class="items-empty-msg">
+      Belum ada item di setelan ini.<br>
+      <small style="opacity:.7">Cek lagi nanti ya kak 🥰</small>
+    </div>`;
+    return;
+  }
+
+  itemsList.innerHTML = items.map((it, idx) => {
+    const name      = escHtml(it.name || 'Item');
+    const priceRaw  = (it.price || '').trim();
+    const priceHTML = priceRaw
+      ? `<span class="price"><span class="approx" title="kurang lebih">±</span>${escHtml(priceRaw)}</span>`
+      : '';
+
+    const url      = activeMarket === 'shopee' ? (it.shopee || '') : (it.tiktok || '');
+    const label    = activeMarket === 'shopee' ? 'Shopee' : 'TikTok';
+    const hasLink  = url.trim() !== '' && url !== '#';
+
+    const btn = hasLink
+      ? `<a class="item-btn ${activeMarket}" href="${escHtml(url)}" target="_blank" rel="noopener">${label} →</a>`
+      : `<button type="button" class="item-btn ${activeMarket} is-empty" data-idx="${idx}">${label} →</button>`;
+
+    console.log('[RulVane] Item', idx, ':', name, '| link:', hasLink ? 'ada' : 'kosong');
+
+    return `<div class="item">
+      <div class="item-info">
+        <h4>${name}</h4>
+        ${priceHTML}
+      </div>
+      ${btn}
+    </div>`;
+  }).join('');
+
+  // Attach handler untuk tombol empty link
+  itemsList.querySelectorAll('.item-btn.is-empty').forEach(btn => {
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      showNoLinkAlert();
+    });
+  });
+}
+
+document.getElementById('marketToggle').addEventListener('click',e=>{
+  const btn=e.target.closest('button'); if(!btn) return;
+  document.querySelectorAll('.market-toggle button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); activeMarket=btn.dataset.market; renderItems();
+});
+
+function closeModal(){ modal.classList.remove('show'); document.body.style.overflow=''; }
+document.getElementById('closeBtn').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{ if(e.target===modal) closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+/* =========================================================
+   ALERT
+   ========================================================= */
+const alertBackdrop = document.getElementById('alertBackdrop');
+function showNoLinkAlert(){ alertBackdrop.classList.add('show'); }
+function closeNoLinkAlert(){ alertBackdrop.classList.remove('show'); }
+document.getElementById('alertClose').addEventListener('click', closeNoLinkAlert);
+alertBackdrop.addEventListener('click', e => {
+  if(e.target === alertBackdrop) closeNoLinkAlert();
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') closeNoLinkAlert();
+});
+
+/* =========================================================
+   WELCOME
+   ========================================================= */
+const welcomeBackdrop=document.getElementById('welcomeBackdrop');
+const welcomeInput=document.getElementById('welcomeInput');
+const welcomeError=document.getElementById('welcomeError');
+
+function shouldShowWelcome(){
+  if(WELCOME_MODE==='always') return true;
+  if(WELCOME_MODE==='once') return !localStorage.getItem('welcomeShown');
+  return !sessionStorage.getItem('welcomeShown');
+}
+function markWelcomeShown(){
+  if(WELCOME_MODE==='once') localStorage.setItem('welcomeShown','1');
+  else if(WELCOME_MODE==='session') sessionStorage.setItem('welcomeShown','1');
+}
+function showWelcome(){
+  welcomeBackdrop.classList.add('show');
+  document.body.style.overflow='hidden';
+  setTimeout(()=>welcomeInput.focus(),450);
+}
+function hideWelcome(){
+  welcomeBackdrop.classList.remove('show');
+  document.body.style.overflow='';
+  markWelcomeShown();
+}
+function showWelcomeError(msg){
+  welcomeError.textContent=msg;
+  welcomeError.classList.add('show');
+  welcomeInput.classList.add('shake');
+  setTimeout(()=>welcomeInput.classList.remove('shake'),450);
+}
+function clearWelcomeError(){ welcomeError.classList.remove('show'); }
+function handleWelcomeSearch(){
+  clearWelcomeError();
+  const val=welcomeInput.value.trim();
+  if(!val){ showWelcomeError('Isi nomor dulu ya kak 🥺'); return; }
+  const found=posts.find(p=>String(p.no)===val||String(p.no).padStart(2,'0')===val);
+  if(!found){ showWelcomeError('Nomor '+val+' belum ada, coba nomor lain 🥺'); return; }
+  hideWelcome();
+  setTimeout(()=>openModal(found.no),380);
+}
+document.getElementById('welcomeSearchBtn').addEventListener('click',handleWelcomeSearch);
+welcomeInput.addEventListener('keydown',e=>{ if(e.key==='Enter') handleWelcomeSearch(); });
+welcomeInput.addEventListener('input',clearWelcomeError);
+document.getElementById('welcomeDismissBtn').addEventListener('click',()=>{
+  initAudio();
+  hideWelcome();
+  setTimeout(()=>{ showIosToast(); playIphoneSound(); },300);
+});
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+const iosToast=document.getElementById('iosToast');
+let toastTimer=null;
+function showIosToast(){ clearTimeout(toastTimer); iosToast.classList.add('show'); toastTimer=setTimeout(hideIosToast,3000); }
+function hideIosToast(){ iosToast.classList.remove('show'); clearTimeout(toastTimer); }
+iosToast.addEventListener('click',hideIosToast);
+
+/* =========================================================
+   INIT
+   ========================================================= */
+loadPosts().then(() => {
+  if(loaded && posts.length > 0 && shouldShowWelcome()){
+    setTimeout(showWelcome, 500);
+  }
+});
+</script>
+</body>
+</html>
